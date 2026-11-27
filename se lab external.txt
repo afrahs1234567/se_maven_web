@@ -127,3 +127,21 @@ scp -i "your-key.pem" target/MyWebApp.war ec2-user@YOUR_PUBLIC_IP:/home/ec2-user
 now ec2
 sudo cp /home/ec2-user/MyWebApp.war /opt/tomcat/webapps/
 http://YOUR_PUBLIC_IP:8080/MyWebApp/
+
+
+FROM tomcat:10.1-jdk17-temurin
+
+COPY target/*.war /usr/local/tomcat/webapps/ROOT.war
+
+EXPOSE 8080
+
+CMD ["catalina.sh", "run"]
+
+mvn clean package
+docker build -t mywebapp .
+docker run -d -p 8080:8080 --name mycontainer mywebapp
+docker login
+docker tag mywebapp YOUR_USERNAME/mywebapp:latest
+docker push YOUR_USERNAME/mywebapp:latest
+docker pull YOUR_USERNAME/mywebapp:latest
+docker run -d -p 8080:8080 --name mycontainer YOUR_USERNAME/mywebapp:latest
