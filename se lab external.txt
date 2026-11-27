@@ -1,0 +1,129 @@
+set-6
+Question: Write the Functional and Non-Functional Requirements of an e-commerce application and construct a Use Case Diagram for the e-commerce application.
+Part 1 — Functional Requirements 
+Functional requirements describe what the application should do.
+Write these in your exam:
+1. The system shall allow customers to register using their personal details.
+2. The system shall allow registered customers to log in and log out.
+3. The system shall display available products with their descriptions and prices.
+4. The system shall allow customers to search for products by name or category.
+5. The system shall allow customers to view detailed product information.
+6. The system shall allow customers to add products to their shopping cart.
+7. The system shall allow customers to update product quantities or remove items from the cart.
+8. The system shall allow customers to place orders.
+9. The system shall allow customers to make payments through an online payment gateway.
+10. The system shall allow customers to view their order status and purchase history.
+Part 2 — Non-Functional Requirements
+Non-functional requirements describe how well the application should work.
+1. The system shall load product pages within 3 seconds under normal conditions.
+2. The system shall encrypt passwords and sensitive customer information.
+3. The system shall be available 99% of the time, excluding planned maintenance.
+4. The system shall support multiple users accessing it simultaneously.
+5. The system shall provide a user-friendly interface.
+6. The system shall validate payment details before processing transactions.
+7. The system shall prevent unauthorised access to administrative functions.
+8. The system shall maintain accurate customer and order records.
+9. The system shall be compatible with commonly used web browsers.
+10. The system shall regularly back up important application data.
+
+Part 3 — Use Case Diagram
+First, understand the actors.
+Actor	Responsibility
+Customer	Purchases products
+Admin	Manages products and orders
+Payment Gateway	Processes payments
+The use cases are:
+- Customer: Register, Login, Browse Products, Search Products, Add to Cart, Place Order, Make Payment, Track Order.
+- Admin: Login, Manage Products, Manage Orders.
+- Payment Gateway: Process Payment.
+draw actors as stick figures, use cases as ovals, and the application boundary as a rectangle. Connect actors to their use cases.
+
+GIT
+git --version
+git config --global user.name "Your Name"
+git config --global user.email "your@email.com"
+git init
+touch file.txt
+start file.txt
+git add .
+git commit -m "Initial commit"
+git diff
+Command			Purpose
+git diff		Shows unstaged changes
+git diff --staged	Shows staged changes
+git diff HEAD		Shows all changes compared to last commit
+git branch feature
+git switch feature
+git switch -c new-feature
+git switch main
+echo "Temporary content" >> file.txt
+git add .
+git commit -m "Added temporary content"
+git log --oneline
+git revert HEAD
+Command				Effect
+git reset --soft HEAD~1		Removes last commit but keeps changes staged
+git reset --mixed HEAD~1	Removes last commit and unstages changes
+git reset --hard HEAD~1		Removes last commit and discards its changes
+
+git status
+git fetch origin
+git branch -r
+git pull origin main
+git remote add origin https://github.com/USERNAME/GitDemo.git
+git branch -M main
+git push -u origin main
+
+git switch -c branch1
+git add .
+git commit -m "Branch 1 changes"
+git switch main
+git add .
+git commit -m "Main branch changes"
+git merge branch1
+resolve first......................
+git add file.txt
+git commit -m "Resolved merge conflict"
+
+Kubernetes cluster
+minikube start --driver=docker
+kubectl get nodes
+docker --version
+kubectl version --client
+minikube version
+kubectl create deployment mynginx --image=nginx
+kubectl get deployments
+kubectl get pods
+kubectl scale deployment mynginx --replicas=2
+kubectl scale deployment mynginx --replicas=5
+kubectl describe pods
+
+
+ssh -i "your-key.pem" ec2-user@YOUR_PUBLIC_IP
+sudo dnf update -y
+sudo dnf install java-17-amazon-corretto-devel -y
+cd /opt
+sudo dnf install wget tar -y
+sudo wget https://dlcdn.apache.org/tomcat/tomcat-10/v10.1.52/bin/apache-tomcat-10.1.52.tar.gz
+
+sudo tar -xvzf apache-tomcat-10.1.52.tar.gz
+sudo chmod +x /opt/tomcat/bin/*.sh
+sudo /opt/tomcat/bin/startup.sh
+
+maven
+mvn archetype:generate -DgroupId=com.example -DartifactId=MyWebApp -DarchetypeArtifactId=maven-archetype-webapp -DinteractiveMode=false
+
+src/main/webapp/index.jsp
+<html>
+<body>
+    <h1>Hello from AWS EC2!</h1>
+    <h2>Maven Web Application</h2>
+</body>
+</html>
+mvn clean package
+scp -i "your-key.pem" target/MyWebApp.war ec2-user@YOUR_PUBLIC_IP:/home/ec2-user/
+
+
+now ec2
+sudo cp /home/ec2-user/MyWebApp.war /opt/tomcat/webapps/
+http://YOUR_PUBLIC_IP:8080/MyWebApp/
